@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap for lycancast.com: the full list of public pages, so search engines can find them
+     and see when each one last changed. Update a page's <lastmod> (YYYY-MM-DD) whenever its
+     content changes, and add a <url> entry for any new page. Google ignores <changefreq> and
+     <priority>, so they are left out on purpose. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://lycancast.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://lycancast.com/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+</urlset>

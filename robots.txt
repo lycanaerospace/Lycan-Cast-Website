@@ -1,0 +1,8 @@
+# robots.txt for lycancast.com
+# Every page may be crawled by every search engine. The Sitemap line tells crawlers
+# where the list of pages lives (see sitemap.xml). Never add a rule that blocks the root path:
+# it would remove the whole site from search results.
+User-agent: *
+Allow: /
+
+Sitemap: https://lycancast.com/sitemap.xml
