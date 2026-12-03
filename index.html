@@ -7,12 +7,28 @@
 <meta name="description" content="Lycan Cast turns your Android phone into a window on your drone's camera — instant live view, one-tap HD recording, and absolute privacy.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lycan Cast — Your flight. Live.">
+<meta property="og:site_name" content="Lycan Cast">
+<meta property="og:title" content="Lycan Cast — See your flight as you fly it">
 <meta property="og:description" content="The drone camera app for Android. Instant live view, one-tap HD recording, and absolute privacy.">
 <meta property="og:url" content="https://lycancast.com/">
 <meta property="og:image" content="https://lycancast.com/lycancast-icon.png">
 <link rel="canonical" href="https://lycancast.com/">
-<title>Lycan Cast — Your flight. Live.</title>
+<title>Lycan Cast — See your flight as you fly it</title>
+<!-- Site name for Google Search results.
+     Google reads the site name from the home page only (WebSite structured data
+     first, then og:site_name, title and headings) and applies it to every page on
+     the domain. Without this block, results show the bare domain "lycancast.com"
+     instead of "Lycan Cast". alternateName lists fallbacks in preference order;
+     the domain goes last, as Google recommends. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Lycan Cast",
+  "alternateName": ["LycanCast", "lycancast.com"],
+  "url": "https://lycancast.com/"
+}
+</script>
 <link rel="icon" type="image/png" href="lycancast-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -814,7 +830,10 @@ button { font-family: inherit; cursor: pointer; }
     <div class="wrap hero-grid">
         <div class="hero-copy">
             <p class="eyebrow rise d1">Lycan Aerospace</p>
-            <h1 class="rise d2">Your flight.<br><span class="live-word">Live.</span></h1>
+            <!-- Non-breaking spaces keep "See your flight" on one line: at the 4.4rem
+                 size cap it fills the ~464px hero column almost exactly, so a 1px
+                 font-rendering difference would otherwise drop "flight" to its own line. -->
+            <h1 class="rise d2">See&nbsp;your&nbsp;flight<br><span class="live-word">as you fly it</span></h1>
             <p class="sub rise d3">
                 Lycan Cast turns your Android phone into a window on your
                 drone's camera — instant, beautiful, and completely private.

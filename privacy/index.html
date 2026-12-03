@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<meta name="description" content="Privacy Policy for Lycan Cast — the drone camera app by Lycan Aerospace. No data collected, no internet access, everything stays on your device.">
+<meta name="description" content="Privacy Policy for Lycan Cast — the drone camera app by Lycan Aerospace. Your videos never leave your device; an optional account syncs your flight log. Read exactly what is and isn't collected.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://lycancast.com/privacy/">
 <title>Privacy Policy — Lycan Cast</title>
@@ -122,7 +122,11 @@ a:hover { text-decoration: underline; }
     margin-bottom: 12px;
 }
 .toc ol { padding-left: 1.2em; columns: 2; column-gap: 36px; }
-.toc li { margin: .32em 0; break-inside: avoid; font-size: .95rem; }
+/* Padding, not margin: in a two-column list the top margin of the item that
+   starts column 2 is dropped at the column break, which lifted that column ~5px
+   above column 1. Padding survives the break, so both columns line up; .16em
+   above and below keeps the old .32em gap between items. */
+.toc li { padding: .16em 0; break-inside: avoid; font-size: .95rem; }
 .toc a { color: var(--ink-2); }
 .toc a:hover { color: var(--brand-deep); }
 @media (max-width: 600px) { .toc ol { columns: 1; } }
@@ -244,19 +248,34 @@ tbody tr:last-child td { border-bottom: 0; }
 <div class="doc">
 
     <h1>Privacy Policy</h1>
-    <p class="updated"><strong>Last updated:</strong> 10 June 2026</p>
+    <p class="updated"><strong>Last updated:</strong> 3 December 2026</p>
+
+    <div class="callout">
+        <strong>The short version:</strong> your videos and screenshots never
+        leave your device — Lycan Cast has no cloud video storage and never
+        uploads what you record. Signing in is optional. If you do sign in
+        with Google, the app backs up your <strong>flight log</strong> —
+        technical records of when a camera was connected and what was
+        recorded (dates, durations, camera details, file names) — so your
+        history survives a reinstall or a new phone. Used without an
+        account, the app sends nothing anywhere. No ads, no analytics, no
+        selling of data — ever.
+    </div>
 
     <nav class="toc" aria-label="Contents">
         <div class="toc-title">Contents</div>
         <ol>
             <li><a href="#introduction">Introduction</a></li>
-            <li><a href="#scope">Scope of This Policy</a></li>
-            <li><a href="#no-collection">Information We Do Not Collect</a></li>
+            <li><a href="#scope">Scope and Versions</a></li>
+            <li><a href="#collection">Information We Collect When You Sign In</a></li>
+            <li><a href="#not-collected">Information We Do Not Collect</a></li>
+            <li><a href="#guest">Using the App Without an Account</a></li>
             <li><a href="#on-device">On-Device Processing</a></li>
             <li><a href="#permissions">Permissions Used by the Application</a></li>
-            <li><a href="#storage">Local Storage and Data Retention</a></li>
-            <li><a href="#third-parties">Third-Party Services</a></li>
+            <li><a href="#storage">Where Your Data Is Stored</a></li>
+            <li><a href="#retention">Data Retention and Account Deletion</a></li>
             <li><a href="#security">Data Security</a></li>
+            <li><a href="#third-parties">Third-Party Services</a></li>
             <li><a href="#rights">Your Rights and Choices</a></li>
             <li><a href="#children">Children's Privacy</a></li>
             <li><a href="#international">International Users</a></li>
@@ -277,31 +296,45 @@ tbody tr:last-child td { border-bottom: 0; }
 
     <p>
         Lycan Aerospace built Lycan Cast to be a focused tool with the smallest
-        possible footprint on user privacy. The application does not require
-        an account, does not transmit data over the network, and does not
-        integrate any third-party analytics, advertising, or tracking
-        frameworks. This policy describes, in concrete terms, what that means
-        in practice.
+        possible footprint on user privacy. The application works fully
+        without an account. If you choose to sign in with Google, the
+        application additionally maintains a <strong>flight log</strong> — a
+        technical history of your camera connections and recordings — and
+        backs that log up to our servers so it survives reinstalls and moves
+        with you to a new device. The application contains no third-party
+        analytics, advertising, or tracking frameworks, and it never uploads
+        the videos or images you capture.
     </p>
 
     <p>
         Throughout this document, references to "we", "us", "our", and
-        "Lycan Aerospace" refer to the company. References to "the
-        application", "the app", or "Lycan Cast" refer to the Lycan Cast Android
-        application published on the Google Play Store and any associated
-        Android Package files distributed by Lycan Aerospace.
+        "Lycan Aerospace" refer to the company, which acts as the data
+        controller for the personal data described in this policy.
+        References to "the application", "the app", or "Lycan Cast" refer to
+        the Lycan Cast Android application published on the Google Play Store
+        and any associated Android Package files distributed by Lycan
+        Aerospace.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="scope"><span class="num">2.</span>Scope of This Policy</h2>
+    <h2 id="scope"><span class="num">2.</span>Scope and Versions</h2>
 
     <p>
         This privacy policy applies to:
     </p>
     <ul>
         <li>The Lycan Cast Android application in all its distribution channels (Google Play Store, sideload APK, and internal test tracks).</li>
+        <li>The account-deletion and support web pages we operate for the application.</li>
         <li>Any communication you initiate with Lycan Aerospace by email in connection with the application.</li>
     </ul>
+
+    <div class="callout">
+        <strong>Version note:</strong> the sections describing accounts and
+        flight-log sync apply from application version <strong>2.0.0</strong>
+        onwards. Versions 1.x have no sign-in and no network capability of
+        any kind — if you are running a 1.x version, nothing ever leaves
+        your device, and only the on-device sections of this policy apply.
+    </div>
 
     <p>
         This policy <strong>does not</strong> cover websites, services, or
@@ -312,41 +345,110 @@ tbody tr:last-child td { border-bottom: 0; }
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="no-collection"><span class="num">3.</span>Information We Do Not Collect</h2>
+    <h2 id="collection"><span class="num">3.</span>Information We Collect When You Sign In</h2>
 
     <p>
-        Lycan Cast does not collect, transmit, or share any personal information
-        about you. We do not maintain any user accounts, server-side databases,
-        or remote logs that are attributable to your installation of the
-        application. Specifically:
+        All collection described in this section happens <strong>only after
+        you choose to sign in with Google</strong>. The table lists every
+        category of data our servers hold, with concrete examples.
+    </p>
+
+    <div class="tbl-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>What it contains</th>
+                <th>Why we collect it</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Account identity</strong></td>
+                <td>Your name, email address, and Google account identifier, as provided by Google Sign-In.</td>
+                <td>Creating and authenticating your account, showing it in the app's Settings, and attaching your flight log to it.</td>
+            </tr>
+            <tr>
+                <td><strong>Flight log — connections</strong></td>
+                <td>Date, time, and duration of each camera connection; camera model name and USB vendor/product identifiers; a one-way hash of the camera's serial number; negotiated resolution and frame rate; average frame rate and dropped-frame counts; the reason a connection ended; app version; and a device identifier that distinguishes your own devices from one another.</td>
+                <td>Building the connection history you see in the app's Log Details screen and restoring it after a reinstall or on a new device.</td>
+            </tr>
+            <tr>
+                <td><strong>Flight log — recordings (metadata only)</strong></td>
+                <td>For each recording: file name, start time, duration, resolution, file size, and status (completed, interrupted, or deleted). <strong>The video file itself is never uploaded.</strong></td>
+                <td>Listing your recordings inside the flight log and remembering, across devices, which files exist and where they were recorded.</td>
+            </tr>
+            <tr>
+                <td><strong>Subscription status</strong> (when paid plans are available)</td>
+                <td>Your plan, free-trial start and end dates, and the subscription state reported by Google Play. We never see or store your payment card or bank details — payment is processed entirely by Google Play.</td>
+                <td>Determining which features your account is entitled to.</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>
+        The flight log is technical telemetry about the application's own
+        activity. It does not include your location, the content of your
+        videos, or anything else happening on your device.
+    </p>
+
+    <!-- ────────────────────────────────────────────────────────── -->
+    <h2 id="not-collected"><span class="num">4.</span>Information We Do Not Collect</h2>
+
+    <p>
+        Whether or not you sign in, Lycan Cast does not collect, transmit, or
+        share any of the following:
     </p>
 
     <ul>
-        <li>The application does not request or collect your name, email address, postal address, telephone number, date of birth, or any other identifying information.</li>
-        <li>The application does not collect or transmit your device identifier (such as Android ID, IMEI, MAC address, or advertising ID).</li>
-        <li>The application does not collect your location at any level of precision.</li>
-        <li>The application does not collect lists of installed applications, contacts, call logs, calendar entries, SMS messages, browser history, or files outside of the application's own working directories.</li>
-        <li>The application does not transmit video, audio, images, or any other content captured during use to Lycan Aerospace or any other party.</li>
-        <li>The application contains no analytics SDKs, crash-reporting SDKs, advertising frameworks, or tracking pixels of any kind.</li>
+        <li><strong>Your videos and images.</strong> Recordings and screen captures are written only to your device's local storage. The application has no cloud video storage and no code path that uploads media.</li>
+        <li>Your location, at any level of precision.</li>
+        <li>Your contacts, call logs, calendar entries, SMS messages, browser history, or lists of installed applications.</li>
+        <li>Audio of any kind — the application does not use the microphone.</li>
+        <li>Advertising identifiers, and any data for advertising or marketing purposes.</li>
+        <li>Analytics or behavioural-tracking data — the application contains no analytics SDKs, crash-reporting SDKs, advertising frameworks, or tracking pixels of any kind.</li>
     </ul>
 
-    <div class="callout">
-        <strong>In plain terms:</strong> nothing leaves your device because of
-        Lycan Cast. The application has no network code in its production build.
-        The Android system's network permission is not declared in the
-        application manifest.
-    </div>
-
-    <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="on-device"><span class="num">4.</span>On-Device Processing</h2>
-
     <p>
-        All operations that Lycan Cast performs happen locally on your Android
-        device. This section describes the categories of data the application
-        works with internally, none of which leaves the device.
+        We do not sell, rent, or share personal data with any third party for
+        their own purposes, and we have never done so.
     </p>
 
-    <h3>4.1 Live video stream from the USB camera</h3>
+    <!-- ────────────────────────────────────────────────────────── -->
+    <h2 id="guest"><span class="num">5.</span>Using the App Without an Account</h2>
+
+    <p>
+        Sign-in is optional. The Welcome screen offers "Use without an
+        account", and every core feature — live view, recording, screen
+        capture, and the on-device flight log — works in this mode.
+    </p>
+
+    <p>
+        When you use the application without an account, your flight log
+        exists <strong>only inside the application's private storage on your
+        device</strong>. Nothing is transmitted to Lycan Aerospace, and we
+        hold no record that you exist. Uninstalling the application (or
+        clearing its data in Android settings) permanently deletes a guest
+        flight log.
+    </p>
+
+    <p>
+        If you later sign in on the same install, the flight log recorded
+        while you were a guest is attached to your account at that moment and
+        backed up from then on.
+    </p>
+
+    <!-- ────────────────────────────────────────────────────────── -->
+    <h2 id="on-device"><span class="num">6.</span>On-Device Processing</h2>
+
+    <p>
+        All video handling happens locally on your Android device. This
+        section describes the categories of media the application works with
+        internally, none of which leaves the device.
+    </p>
+
+    <h3>6.1 Live video stream from the USB camera</h3>
     <p>
         When you connect a USB UVC video device, the application reads the
         live MJPEG video stream from that device, decodes individual frames in
@@ -354,18 +456,19 @@ tbody tr:last-child td { border-bottom: 0; }
         live stream is not saved unless you explicitly start a recording.
     </p>
 
-    <h3>4.2 Recorded video files</h3>
+    <h3>6.2 Recorded video files</h3>
     <p>
         When you press the record button, the application encodes the live
         stream as an H.264 MP4 file. The file is written to a folder of your
         choice (either the device's standard <em>DCIM/LycanCast</em>
-        directory through Android's MediaStore, or to a folder you have
+        directory through Android's MediaStore, or a folder you have
         explicitly selected through Android's system file picker). The file
         is yours; you can move it, copy it, share it, or delete it through
-        any file manager on your device.
+        any file manager on your device. Only the file's metadata (name,
+        duration, size, resolution) enters the flight log.
     </p>
 
-    <h3>4.3 Screen captures</h3>
+    <h3>6.3 Screen captures</h3>
     <p>
         When you press the capture button, the application encodes the most
         recently displayed frame as a JPEG file in the same folder used for
@@ -374,7 +477,7 @@ tbody tr:last-child td { border-bottom: 0; }
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="permissions"><span class="num">5.</span>Permissions Used by the Application</h2>
+    <h2 id="permissions"><span class="num">7.</span>Permissions Used by the Application</h2>
 
     <p>
         The Android operating system requires that applications declare each
@@ -399,6 +502,11 @@ tbody tr:last-child td { border-bottom: 0; }
                 <td>Per-device, when you plug in a new USB camera.</td>
             </tr>
             <tr>
+                <td><code>INTERNET</code></td>
+                <td>Used solely for Google Sign-In and for syncing the flight log described in section 3. Video recordings and screen captures are never uploaded. If you use the application without an account, no account or log data is transmitted.</td>
+                <td>Not user-prompted; granted at install.</td>
+            </tr>
+            <tr>
                 <td><code>CAMERA</code></td>
                 <td>Required by some Android device manufacturers to access USB video class devices through the standard Android camera permission model, even though the application does not use the built-in Android camera.</td>
                 <td>At first launch.</td>
@@ -415,7 +523,7 @@ tbody tr:last-child td { border-bottom: 0; }
             </tr>
             <tr>
                 <td><code>READ_MEDIA_VIDEO</code></td>
-                <td>Allows the application to list recordings saved by previous sessions in the in-app recordings browser. Limited to videos within the application's own storage scope.</td>
+                <td>Allows the application to list recordings saved by previous sessions in the in-app recordings browser and the flight log. Limited to videos within the application's own storage scope.</td>
                 <td>Not separately prompted on Android 13 and later.</td>
             </tr>
             <tr>
@@ -428,50 +536,118 @@ tbody tr:last-child td { border-bottom: 0; }
     </div>
 
     <p>
-        The application <strong>does not</strong> declare the
-        <code>INTERNET</code> permission. The Android operating system
-        therefore prevents the application from making any network connection
-        whatsoever, including over Wi-Fi, mobile data, Bluetooth network
-        sharing, or any other transport. This is a hard guarantee enforced by
-        the operating system, not a promise made by the application.
+        The sync framework may additionally use Android's standard
+        network-state and wake-lock permissions so that log sync runs only
+        when a network is available and completes reliably. These are
+        infrastructure permissions; they give the application no access to
+        personal data.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="storage"><span class="num">6.</span>Local Storage and Data Retention</h2>
+    <h2 id="storage"><span class="num">8.</span>Where Your Data Is Stored</h2>
 
     <p>
-        Files created by the application (video recordings and screen
-        captures) are saved to one of the following locations, depending on
-        your settings:
+        Account and flight-log data is stored in Google Firebase
+        (Cloud Firestore and Firebase Authentication), operated by Google
+        LLC, in the <strong>asia-south1 (Mumbai, India)</strong> region.
+        Google acts as our data processor under the
+        <a href="https://cloud.google.com/terms/data-processing-addendum">Google Cloud Data Processing Addendum</a>.
     </p>
 
     <ul>
-        <li>The shared <em>DCIM/LycanCast</em> directory on your device's primary storage, accessible to any application with media-access permission.</li>
-        <li>A folder that you have explicitly selected using the Android Storage Access Framework picker. In this case, the application receives access only to the folder you selected.</li>
+        <li>All traffic between the application and our servers is encrypted in transit using TLS.</li>
+        <li>Data is encrypted at rest by Google Cloud's default encryption.</li>
+        <li>Server-side security rules restrict every record to the account that owns it — one user can never read another user's flight log.</li>
     </ul>
 
     <p>
-        Lycan Aerospace does not retain any of these files. They exist only
-        on your device and are subject to your control. Uninstalling the
-        application does not delete the files; you may keep, move, or delete
-        them through any file manager.
-    </p>
-
-    <p>
-        The application also writes a small amount of preference data
-        (selected save folder, last-used settings) to the standard Android
-        <em>SharedPreferences</em> store. This data is stored privately
-        within the application's sandbox, is never transmitted, and is
-        deleted automatically when the application is uninstalled.
+        On your device, the flight log and the application's preferences live
+        in the application's private, sandboxed storage. Your video files
+        live in the folder you chose, under your control, as described in
+        section 6.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="third-parties"><span class="num">7.</span>Third-Party Services</h2>
+    <h2 id="retention"><span class="num">9.</span>Data Retention and Account Deletion</h2>
 
     <p>
-        The application bundles the following open-source software components,
-        which run locally on your device. None of these components transmits
-        data to any external service:
+        We keep your account and flight-log data for as long as your account
+        exists, so that your history is there when you need it. You can end
+        that at any time, through either deletion path:
+    </p>
+
+    <ul>
+        <li><strong>Inside the app:</strong> Settings → Account → "Delete account &amp; data".</li>
+        <li><strong>On the web</strong> (works even if the app is uninstalled): <a href="https://lycancast-app.web.app/delete-account">lycancast-app.web.app/delete-account</a> — sign in with the same Google account and confirm.</li>
+    </ul>
+
+    <p>
+        Deletion is immediate and permanent: your authentication record, your
+        account document, and your entire server-side flight log are erased.
+        Videos on your device are never touched by account deletion — they
+        are yours and remain where they are.
+    </p>
+
+    <p>
+        <strong>One narrow exception:</strong> if your account has consumed a
+        free trial, we retain a minimal record — keyed to your Google account
+        identifier — stating that a trial was used and when it ended. This
+        record survives account deletion for the sole purpose of preventing
+        repeated free trials through delete-and-re-register cycles. It is
+        used for nothing else, contains no flight-log or usage data, and is
+        the only data that outlives your account.
+    </p>
+
+    <p>
+        Note that <strong>uninstalling the application does not delete your
+        account</strong> — your flight log stays safe on our servers so it
+        can be restored when you sign in again. Use one of the deletion paths
+        above if you want your server-side data gone.
+    </p>
+
+    <!-- ────────────────────────────────────────────────────────── -->
+    <h2 id="security"><span class="num">10.</span>Data Security</h2>
+
+    <p>
+        We follow a principle of minimum surface area: the application
+        collects only the categories listed in section 3, our servers accept
+        writes only from authenticated sessions, and every record is bound to
+        its owner by server-side security rules that are enforced by Google's
+        infrastructure rather than by application code alone.
+    </p>
+
+    <p>
+        Payment processing, when subscriptions are available, is handled
+        entirely by Google Play's billing system. Card numbers, UPI details,
+        and bank information never reach Lycan Aerospace systems in any form.
+    </p>
+
+    <p>
+        Within your device, files written by the application are protected
+        by the standard Android sandbox model. The application explicitly
+        disables Android's auto-backup feature for its own data so that
+        recordings and preferences are not copied to Google Drive or any
+        other cloud backup service outside the sync described in this
+        policy.
+    </p>
+
+    <!-- ────────────────────────────────────────────────────────── -->
+    <h2 id="third-parties"><span class="num">11.</span>Third-Party Services</h2>
+
+    <p>
+        The application uses the following third-party services, strictly for
+        the purposes described in this policy:
+    </p>
+
+    <ul>
+        <li><strong>Google Sign-In</strong> (Google LLC) — authenticates your account when you choose to sign in. Governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+        <li><strong>Google Firebase</strong> (Google LLC) — hosts our authentication, database, and account-deletion services, as described in section 8.</li>
+        <li><strong>Google Play Billing</strong> (Google LLC) — processes subscription payments, when available.</li>
+    </ul>
+
+    <p>
+        The application also bundles the following open-source software
+        components, which run locally on your device and transmit nothing:
     </p>
 
     <ul>
@@ -482,114 +658,113 @@ tbody tr:last-child td { border-bottom: 0; }
 
     <p>
         Source attribution and licence texts are included in the application's
-        About screen.
-    </p>
-
-    <p>
-        The application is distributed through the Google Play Store. When
-        you download or update the application through Google Play, Google
-        collects information independently in accordance with the
-        <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
-        Lycan Aerospace has no control over and no access to that information.
+        About screen. When you download or update the application through
+        Google Play, Google collects information independently in accordance
+        with its own privacy policy; Lycan Aerospace has no control over and
+        no access to that information.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="security"><span class="num">8.</span>Data Security</h2>
-
-    <p>
-        Because the application does not collect or transmit user data,
-        traditional server-side data-breach scenarios do not apply. There
-        are no Lycan Aerospace databases that hold user records that could
-        be exposed.
-    </p>
-
-    <p>
-        Within your device, files written by the application are protected
-        by the standard Android sandbox model, which restricts access to the
-        application's private storage to the application itself and to
-        system-trusted backup processes. The application explicitly disables
-        Android's auto-backup feature for its own data so that recordings
-        and captured frames are not copied to Google Drive or any other
-        cloud backup service.
-    </p>
-
-    <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="rights"><span class="num">9.</span>Your Rights and Choices</h2>
+    <h2 id="rights"><span class="num">12.</span>Your Rights and Choices</h2>
 
     <p>
         Different jurisdictions grant users different rights with respect to
-        personal data. Because Lycan Cast does not collect personal data,
-        most of these rights are satisfied automatically. The summary below
-        explains how each commonly-cited right maps onto the application.
+        personal data. The summary below explains how each commonly-cited
+        right works in Lycan Cast.
     </p>
 
-    <h3>9.1 Right to access</h3>
+    <h3>12.1 Right to access</h3>
     <p>
-        Lycan Aerospace holds no personal data about you. There is no record
-        for us to produce on request.
+        Everything our servers hold about you is visible inside the
+        application: your account details under Settings → Account, and your
+        complete flight log under Settings → Log details. For a copy in
+        machine-readable form, email us at the address in section 16.
     </p>
 
-    <h3>9.2 Right to rectification</h3>
+    <h3>12.2 Right to rectification</h3>
     <p>
-        Not applicable, for the same reason.
+        Your name and email address come from your Google account; correcting
+        them there corrects them here at your next sign-in. The flight log is
+        a factual record of device activity and is not editable, but it can
+        be deleted in full.
     </p>
 
-    <h3>9.3 Right to erasure ("right to be forgotten")</h3>
+    <h3>12.3 Right to erasure ("right to be forgotten")</h3>
     <p>
-        Files created on your device are erased by deleting them through
-        your file manager. Uninstalling the application removes the
-        application's private storage and preferences.
+        Use either deletion path in section 9 to erase your account and
+        server-side flight log immediately. Files created on your device are
+        erased by deleting them through your file manager.
     </p>
 
-    <h3>9.4 Right to data portability</h3>
+    <h3>12.4 Right to data portability</h3>
     <p>
         Video and image files produced by the application are stored in
-        standard, widely-supported formats (H.264/MP4 and JPEG). You can
-        copy them off your device using any standard file transfer method.
+        standard, widely-supported formats (H.264/MP4 and JPEG) on your own
+        device. For an export of your flight-log data, email us at the
+        address in section 16.
     </p>
 
-    <h3>9.5 Right to opt out of sale or sharing (California residents)</h3>
+    <h3>12.5 Right to withdraw consent</h3>
     <p>
-        We do not sell or share personal data, so there is nothing to opt
-        out of. Lycan Aerospace makes no money from your use of Lycan Cast.
+        Signing out stops all further sync from that device. Deleting your
+        account withdraws consent entirely and removes what was previously
+        synced.
     </p>
 
-    <h3>9.6 Right to lodge a complaint</h3>
+    <h3>12.6 Users in India — DPDP Act 2023</h3>
+    <p>
+        Lycan Aerospace is an Indian company and honours the rights granted
+        by the Digital Personal Data Protection Act, 2023 — access,
+        correction, erasure, and grievance redressal. For any grievance,
+        contact us at the address in section 16; we respond within the
+        timelines the Act prescribes. If you are not satisfied with our
+        response, you may escalate to the Data Protection Board of India.
+    </p>
+
+    <h3>12.7 Right to lodge a complaint</h3>
     <p>
         Residents of the European Economic Area, the United Kingdom, and
-        certain other jurisdictions have the right to lodge a complaint
-        with their local data-protection authority. The contact details for
-        these authorities are publicly available from each authority's
-        official website.
+        certain other jurisdictions have the right to lodge a complaint with
+        their local data-protection authority. The contact details for these
+        authorities are publicly available from each authority's official
+        website.
+    </p>
+
+    <h3>12.8 Right to opt out of sale or sharing (California residents)</h3>
+    <p>
+        We do not sell or share personal data, so there is nothing to opt
+        out of.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="children"><span class="num">10.</span>Children's Privacy</h2>
+    <h2 id="children"><span class="num">13.</span>Children's Privacy</h2>
 
     <p>
         Lycan Cast is intended for use by adult hobbyist and professional
         drone operators. The application is not designed for, marketed to,
         or directed at children under the age of 13 (or under 16 where
-        applicable under the General Data Protection Regulation).
+        applicable under the General Data Protection Regulation), and we do
+        not knowingly collect personal data from children.
     </p>
 
     <p>
-        Because the application does not collect any personal information,
-        the requirements of the Children's Online Privacy Protection Act
-        (COPPA) are satisfied by default. Parents who are concerned about
-        their child's use of the application can uninstall it through the
-        standard Android application manager at any time.
+        If you believe a child has created an account, contact us at the
+        address in section 16 and we will delete the account and its data.
+        Parents can also remove all locally stored data at any time by
+        uninstalling the application through the standard Android
+        application manager.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="international"><span class="num">11.</span>International Users</h2>
+    <h2 id="international"><span class="num">14.</span>International Users</h2>
 
     <p>
         The application is published worldwide through the Google Play Store
-        wherever Google Play is available. Because no personal data is
-        collected, transmitted, or stored on Lycan Aerospace servers, no
-        cross-border data transfer takes place when you install or use the
-        application.
+        wherever Google Play is available. If you sign in from outside
+        India, the account and flight-log data described in section 3 is
+        transferred to and stored in the asia-south1 (Mumbai, India) region
+        described in section 8, protected in transit by TLS and processed
+        by Google under the Google Cloud Data Processing Addendum.
     </p>
 
     <p>
@@ -602,26 +777,29 @@ tbody tr:last-child td { border-bottom: 0; }
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="changes"><span class="num">12.</span>Changes to This Policy</h2>
+    <h2 id="changes"><span class="num">15.</span>Changes to This Policy</h2>
 
     <p>
         If the application's behaviour changes in a way that affects this
         policy, Lycan Aerospace will publish an updated version at the same
-        URL. Significant changes (for example, the introduction of a network
-        feature or the addition of an analytics component) will be
-        accompanied by a clear notice within the application before the new
-        behaviour takes effect, giving you an opportunity to discontinue
-        use if you wish.
+        URL. Significant changes are accompanied by a clear notice within
+        the application before the new behaviour takes effect, giving you an
+        opportunity to discontinue use if you wish. Version 2.0.0's
+        introduction of optional accounts followed exactly this rule: the
+        application asks for your explicit choice on its Welcome screen
+        before any data is sent anywhere.
     </p>
 
     <!-- ────────────────────────────────────────────────────────── -->
-    <h2 id="contact"><span class="num">13.</span>Contact Information</h2>
+    <h2 id="contact"><span class="num">16.</span>Contact Information</h2>
 
     <p>
         If you have any question or concern relating to this privacy
         policy, or to your privacy rights with respect to Lycan Cast, please
         contact Lycan Aerospace at
         <a href="mailto:lycanaerospace@gmail.com">lycanaerospace@gmail.com</a>.
+        This address also serves as the grievance contact required under the
+        Digital Personal Data Protection Act, 2023.
     </p>
 
     <p>
