@@ -847,7 +847,12 @@ button { font-family: inherit; cursor: pointer; }
             </div>
         </div>
 
-        <div class="stage rise d5">
+        <!-- data-nosnippet: the phone below is a sample screen, not a spec sheet. Google's AI
+             Overview quoted its old sample numbers as product specs ("up to 51 FPS"), so this
+             asks Google not to quote anything inside it. The sample values match a real 1080p60
+             session, which the app targets and which was verified on phones: 60 FPS and
+             17 ms per frame (1000 / 60 = 16.7). -->
+        <div class="stage rise d5" data-nosnippet>
             <div class="device" id="device">
                 <div class="screen" id="carousel">
                     <div class="c-track" id="cTrack">
@@ -860,8 +865,8 @@ button { font-family: inherit; cursor: pointer; }
                                     <span class="a-brand">LYCAN&nbsp;AEROSPACE</span>
                                     <span class="a-pill"><i class="dot pulse"></i><b>LIVE</b>&nbsp;·&nbsp;1920×1080</span>
                                     <span class="a-chips">
-                                        <span class="a-chip"><b>51</b><small>FPS</small></span>
-                                        <span class="a-chip"><b>19ms</b><small>FRAME</small></span>
+                                        <span class="a-chip"><b>60</b><small>FPS</small></span>
+                                        <span class="a-chip"><b>17ms</b><small>FRAME</small></span>
                                         <span class="a-chip"><b>0</b><small>DROPS</small></span>
                                         <span class="a-gear">
                                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -967,14 +972,16 @@ button { font-family: inherit; cursor: pointer; }
             <p>Every feature earns its place — fast to launch, instant to read, and built around the way pilots actually fly.</p>
         </header>
 
+        <!-- Each tile's small sample screen (bv-live, bv-row) carries data-nosnippet so Google
+             does not quote its sample values as specs; the tile headings and text stay quotable. -->
         <div class="bento">
 
             <!-- ① live view — hero tile with mini viewfinder -->
             <article class="b-card b-live reveal">
-                <div class="bv-live" role="img" aria-label="Live viewfinder with green LIVE indicator and 19 millisecond latency">
+                <div class="bv-live" role="img" aria-label="Live viewfinder with green LIVE indicator, 17 ms frame time and 1920×1080 resolution" data-nosnippet>
                     <div class="lv-top">
                         <span class="lv-live"><i class="lv-dot"></i>LIVE</span>
-                        <span class="lv-pill">19 ms</span>
+                        <span class="lv-pill">17 ms</span>
                     </div>
                     <span class="lv-cross"></span>
                     <span class="lv-res">1920×1080</span>
@@ -995,7 +1002,7 @@ button { font-family: inherit; cursor: pointer; }
 
             <!-- ③ recording -->
             <article class="b-card b-rec reveal">
-                <div class="bv-row" aria-hidden="true">
+                <div class="bv-row" aria-hidden="true" data-nosnippet>
                     <span class="rec-ring"><i></i></span>
                     <span class="rec-time"><i class="lv-dot red" style="display:inline-block;margin-right:6px"></i>00:42</span>
                     <span class="rec-track"><i></i></span>
@@ -1006,7 +1013,7 @@ button { font-family: inherit; cursor: pointer; }
 
             <!-- ④ screenshots -->
             <article class="b-card b-shot reveal">
-                <div class="bv-row" aria-hidden="true">
+                <div class="bv-row" aria-hidden="true" data-nosnippet>
                     <span class="shot-stack">
                         <i></i><i></i>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h1.6l1.2-2h8.4l1.2 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/><circle cx="12" cy="13" r="3.6"/></svg>
@@ -1018,9 +1025,9 @@ button { font-family: inherit; cursor: pointer; }
 
             <!-- ⑤ cockpit HUD -->
             <article class="b-card b-hud reveal">
-                <div class="bv-row" aria-hidden="true">
-                    <span class="hud-chip"><b>51</b><small>FPS</small></span>
-                    <span class="hud-chip"><b>19ms</b><small>FRAME</small></span>
+                <div class="bv-row" aria-hidden="true" data-nosnippet>
+                    <span class="hud-chip"><b>60</b><small>FPS</small></span>
+                    <span class="hud-chip"><b>17ms</b><small>FRAME</small></span>
                     <span class="hud-chip"><b>0</b><small>DROPS</small></span>
                 </div>
                 <h3>Pilot's cockpit</h3>
