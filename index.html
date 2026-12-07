@@ -18,14 +18,16 @@
      Google reads the site name from the home page only (WebSite structured data
      first, then og:site_name, title and headings) and applies it to every page on
      the domain. Without this block, results show the bare domain "lycancast.com"
-     instead of "Lycan Cast". alternateName lists fallbacks in preference order;
-     the domain goes last, as Google recommends. -->
+     instead of "Lycan Cast". alternateName lists other accepted names, most preferred first.
+     The domain is deliberately NOT listed: Google "strongly considers" a listed domain whenever
+     it does not pick the preferred name, and its guide adds the domain only as a later
+     troubleshooting step (removed 2026-12-07, docs DECISIONS D-014). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Lycan Cast",
-  "alternateName": ["LycanCast", "lycancast.com"],
+  "alternateName": ["LycanCast"],
   "url": "https://lycancast.com/"
 }
 </script>
@@ -149,14 +151,16 @@ button { font-family: inherit; cursor: pointer; }
     gap: clamp(36px, 5vw, 64px);
     align-items: center;
 }
-.hero h1 {
+/* The tagline is an h2 (the brand in the bar is the page's h1). It is styled by class,
+   so it looks exactly as it did when it was the h1. */
+.hero .hero-title {
     font-size: clamp(2.7rem, 5.8vw, 4.4rem);
     font-weight: 700;
     letter-spacing: -.035em;
     line-height: 1.04;
     margin: 18px 0 20px;
 }
-.hero h1 .live-word {
+.hero .hero-title .live-word {
     background: linear-gradient(96deg, var(--cyan-light), var(--cyan-deep));
     -webkit-background-clip: text;
     background-clip: text;
@@ -809,10 +813,13 @@ button { font-family: inherit; cursor: pointer; }
 
 <header class="bar" id="bar">
     <div class="wrap bar-in">
-        <div class="brand">
+        <!-- The brand is the page's h1: Google weighs the main heading when it matches brand
+             searches such as "lycan cast". It is styled only by .brand, so it looks exactly
+             like the old div. The hero tagline below is the h2. -->
+        <h1 class="brand">
             <img src="lycancast-icon.png" alt="">
             Lycan Cast
-        </div>
+        </h1>
         <div class="bar-right">
             <a class="bar-link hide-sm" href="#features">Features</a>
             <a class="bar-link hide-sm" href="#specs">Specs</a>
@@ -833,7 +840,7 @@ button { font-family: inherit; cursor: pointer; }
             <!-- Non-breaking spaces keep "See your flight" on one line: at the 4.4rem
                  size cap it fills the ~464px hero column almost exactly, so a 1px
                  font-rendering difference would otherwise drop "flight" to its own line. -->
-            <h1 class="rise d2">See&nbsp;your&nbsp;flight<br><span class="live-word">as you fly it</span></h1>
+            <h2 class="hero-title rise d2">See&nbsp;your&nbsp;flight<br><span class="live-word">as you fly it</span></h2>
             <p class="sub rise d3">
                 Lycan Cast turns your Android phone into a window on your
                 drone's camera — instant, beautiful, and completely private.
